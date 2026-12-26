@@ -5,7 +5,7 @@ pkgname=(
   wireplumber
   libwireplumber
 )
-pkgver=0.5.18.r6.g2461b1c
+pkgver=0.5.19.r368.gd8e6e67
 pkgrel=1
 pkgdesc="Session / policy manager implementation for PipeWire"
 url="https://pipewire.pages.freedesktop.org/wireplumber/"
@@ -39,7 +39,19 @@ prepare() {
   cd $pkgbase
 }
 
-_ver=${pkgver:0:3}
+# The libwireplumber API/ABI version (e.g. "0.6") cannot be derived from
+# pkgver: on a -git checkout master already ships a newer ABI than the last
+# tag (wireplumber_api_version = '0.6' while pkgver is still 0.5.x), which
+# made package_wireplumber() look for usr/lib/libwireplumber-0.5.so* and
+# fail with "mv: cannot stat ...". Detect the real version from the library
+# file that meson actually installed.
+_libw_ver() {
+  local f
+  f=$(find "$1" -maxdepth 1 -name 'libwireplumber-*.so' -printf '%f\n' 2>/dev/null | head -n1)
+  [[ -n $f ]] || return 1
+  f=${f#libwireplumber-}
+  printf '%s\n' "${f%.so}"
+}
 
 _meson_options_common=(
   -D b_ndebug=false
@@ -502,7 +514,7 @@ package_wireplumber() {
 
   (
     cd "$pkgdir"
-    _pick libw usr/lib/libwireplumber-$_ver.so*
+    _pick libw usr/lib/libwireplumber-*.so*
     _pick libw usr/lib/girepository-1.0
     _pick libw usr/lib/pkgconfig
     _pick libw usr/include
@@ -519,6 +531,12 @@ package_libwireplumber() {
     libg{lib,module,object,io}-2.0.so
     libpipewire-0.3.so
   )
+  _ver=$(_libw_ver "$srcdir/libw/usr/lib") || {
+    error "libwireplumber-*.so not found in %s; package_wireplumber must run first" \
+      "$srcdir/libw/usr/lib"
+    return 1
+  }
+  msg2 "libwireplumber API version: $_ver"
   provides=(libwireplumber-$_ver.so)
 
   mv libw/* "$pkgdir"
