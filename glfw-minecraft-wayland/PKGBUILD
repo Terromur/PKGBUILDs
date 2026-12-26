@@ -10,7 +10,7 @@
 
 pkgname=glfw-minecraft-wayland
 pkgdesc="A free, open source, portable framework for graphical application development"
-pkgver=3.6
+pkgver=3.5
 pkgrel=1
 arch=('x86_64')
 conflicts=('glfw')
@@ -29,7 +29,7 @@ makedepends=(
     wayland-protocols
 )
 source=(
-    "git+https://github.com/dablenparty/glfw-wayland-minecraft.git"
+    "git+https://github.com/0x484558/glfw-mc.git"
     0005-Add-warning-about-being-an-unofficial-patch.patch
     0007-Fix-fullscreen-location.patch
 )
@@ -40,13 +40,13 @@ sha512sums=(
 )
 
 prepare() {
-    cd "glfw-wayland-minecraft"
+    cd "glfw-mc"
     patch -Np1 -i "${srcdir}"/0005-Add-warning-about-being-an-unofficial-patch.patch
     patch -Np1 -i "${srcdir}"/0007-Fix-fullscreen-location.patch
 }
 
 build() {
-  cmake -B build -S "glfw-wayland-minecraft" \
+  cmake -B build -S "glfw-mc" \
     -DCMAKE_BUILD_TYPE='None' \
     -DCMAKE_INSTALL_PREFIX='/usr' \
     -DGLFW_BUILD_EXAMPLES=NO \
