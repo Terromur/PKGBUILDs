@@ -3,7 +3,7 @@
 # Maintainer: Terromur <terromuroz@protom.me>
 
 pkgname=xdg-desktop-portal-gnome-git
-pkgver=51.0+2+ga4f6ed6
+pkgver=51.0+15+gdfa03df
 pkgrel=1
 pkgdesc="Backend implementation for xdg-desktop-portal for the GNOME desktop environment"
 url="https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome"
@@ -39,7 +39,7 @@ replaces=('xdg-desktop-portal-gtk<1.10.0-2')
 groups=(gnome)
 source=(
   "git+https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome.git"
-  "git+https://gitlab.gnome.org/GNOME/libgxdp.git#commit=df896e3412b749947bc6f62a91a1aac8e6b6d19b"
+  "git+https://gitlab.gnome.org/GNOME/libgxdp.git#commit=744da20986d9eb766ca494d1729d4d64f8913e46"
 )
 b2sums=('SKIP'
         'SKIP')
