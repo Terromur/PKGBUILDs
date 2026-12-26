@@ -8,8 +8,8 @@ pkgname=(
   gnome-control-center-git
   gnome-keybindings-git
 )
-pkgver=51.0+49+gbf1918bce
-pkgrel=2
+pkgver=51.0+185+g60ae14d99
+pkgrel=1
 pkgdesc="GNOME's main interface to configure various aspects of the desktop"
 url="https://apps.gnome.org/Settings/"
 license=(GPL-2.0-or-later)
@@ -87,7 +87,7 @@ checkdepends=(
 source=(
   "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git"
   "git+https://gitlab.gnome.org/GNOME/libgnome-volume-control.git"
-  "git+https://gitlab.gnome.org/GNOME/libgxdp.git#commit=df896e3412b749947bc6f62a91a1aac8e6b6d19b"
+  "git+https://gitlab.gnome.org/GNOME/libgxdp.git#commit=744da20986d9eb766ca494d1729d4d64f8913e46"
 )
 b2sums=('SKIP'
         'SKIP'
