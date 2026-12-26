@@ -2,7 +2,7 @@
 
 pkgname=mimalloc
 pkgver=3.7.3
-pkgrel=6.1
+pkgrel=6.2
 pkgdesc='General-purpose allocator with excellent performance characteristics'
 arch=(x86_64 aarch64)
 url='https://github.com/microsoft/mimalloc'
@@ -22,7 +22,7 @@ pkgver() {
 }
 
 _generate_training_c() {
-  cat > "$srcdir/mimalloc_training.c" <<'TRAINEOF'
+  cat > "$srcdir/mimalloc_training.c" <<'TRAINEEOF'
 #define _POSIX_C_SOURCE 200809L
 #include <mimalloc.h>
 #include <stdio.h>
@@ -120,10 +120,13 @@ static void phase_realloc(tstate_t* s) {
       if (q) { p = q; sz = nsz; }
     }
 
-    /* mi_recalloc – zero-initialized realloc */
+    /* mi_recalloc - zero-initialized realloc.
+       mimalloc 3.x API: mi_recalloc(p, oldcount, newcount, size)
+       (macro in mimalloc.h:328 -> mi_recalloc_sized(p,oldcount,newcount,size)) */
+    size_t oldcnt = sz / 16;
     size_t cnt = (rand_r(&s->seed) % 100) + 1;
-    q = mi_recalloc(p, cnt, 16);
-    if (q) p = q;
+    q = mi_recalloc(p, oldcnt, cnt, 16);
+    if (q) { p = q; sz = cnt * 16; }
 
     /* mi_reallocn */
     q = mi_reallocn(p, (rand_r(&s->seed) % 50) + 1, 32);
@@ -353,7 +356,7 @@ int main(void) {
   printf("Training complete.\n");
   return 0;
 }
-TRAINEOF
+TRAINEEOF
 }
 
 build() {
